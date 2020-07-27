@@ -2,27 +2,13 @@
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
-## What to do if the flow failed in any of the steps from floorplan up to routing?
-<details>
-  <summary>Answer!</summary>
-
-There are two reasons for this to happen:
-- First, one of the tools might be buggy, and you should issue a bug report on the repo [here](https://github.com/efabless/openlane/issues)
-- Second, this is a bad design configuration problem that could be solved.
- - This design may be small, which causes problems with the power grid, in which case check [this](#how-to-add-a-small-design?)
- - The design might be too congested, which implies high FP_CORE_UTIL or high PL_TARGET_DENSITY. more about those [here](https://github.com/efabless/openlane/blob/master/configuration/README.md)
-
-For the purpose of re-configuring the design, follow the steps explained under this [question](#how-to-get-to-0-violations?).
-
-</details>
-
 ## How to add a small design?
 <details>
   <summary>Answer!</summary>
 
-  First you need to follow the steps for adding a design as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
+  First, you need to follow the steps for adding a design, as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
 
-  If the design is too small (<300 cells), then some problems are expected with the power grid, because the default pitch and offset for the power grid may not fit inside the small die area of the design. So, you should go into the configurations of the design for this (PDK,PDK_VARIANT), and make it smaller by setting those variables, for example:
+  If the design is too small (<300 cells), then some problems are expected with the power grid, because the default pitch and offset for the power grid may not fit inside the small die area of the design. So, you should go into the configurations of the design for this (PDK, PDK_VARIANT), and make it smaller by setting those variables, for example:
 
 ```tcl
 set ::env(FP_PDN_VOFFSET) 4
@@ -35,3 +21,67 @@ More about design configuration files [here](https://github.com/efabless/openlan
 
 More about cofiguration variables [here](https://github.com/efabless/openlane/blob/master/configuration/README.md).
 </details>
+
+## What to do if the flow failed in any of the steps from floorplan up to routing?
+<details>
+  <summary>Answer!</summary>
+
+There are two reasons for this to happen:
+- First, one of the tools might be buggy, and you should issue a bug report on the repo [here](https://github.com/efabless/openlane/issues)
+- Second, this is a bad design configuration problem that could be solved.
+ - This design may be small, which causes problems with the power grid, in which case check [this](#how-to-add-a-small-design)
+ - The design might be too congested, which implies high FP_CORE_UTIL or high PL_TARGET_DENSITY. more about those [here](https://github.com/efabless/openlane/blob/master/configuration/README.md)
+
+For re-configuring the design, follow the steps explained under this [question](#how-to-get-to-0-violations).
+
+</details>
+
+## How to get to 0 violations?
+<details>
+  <summary>Answer!</summary>
+
+If the design passes the flow smoothly but with DRC errors, or the design is too congested to pass the flow, then an exploration is needed. 
+
+To set up a design-configuration exploration:
+- Choose the parameters on which you will run the exploration. We suggest to choose one or all from the following list:
+  - FP_CORE_UTIL 
+  - PL_TARGET_DENSITY
+  - ROUTING_STRATEGY
+  - SYNTH_MAX_FANOUT
+  - GLB_RT_ADJUSTMENT
+
+To learn about those configurations, their ranges, and all the other configurations you can change, refer to [this](https://github.com/efabless/openlane/blob/master/configuration/README.md). 
+
+- Write an exploration script like this one:
+
+```
+FP_CORE_UTIL=(40 50)
+PL_TARGET_DENSITY=(FP_CORE_UTIL/100-0.1)
+
+variant="
+set ::env(PDK_VARIANT) sky130_fd_sc_hd
+"
+```
+
+This will allow the exploration script to run all the different combinations of those variables on all the values that you provided. More on the exploration scripts [here](https://github.com/efabless/openlane/tree/master/regression_results/README.md).
+
+A suggested process that worked effectively for us, so far:
+1- reduce FP_CORE_UTIL and PL_TARGET_DESNSITY together until you converge to 0, or you reach a point at which the violations start to increase again.
+2- Sweep SYNTH_MAX_FANOUT=(4 5 6 7 8 9 10)
+3- Sweep ROUTING_STRATEGY=(0 1 2 3)
+If the design didn't get to 0, you could use TR14 for detailed routing by setting the ROUTING_STRATEGY to 14. However, this comes with a huge time penalty. Or, you can repeat steps 1, 2, 3.
+
+After creating the exploration script, you should run:
+```bash
+python3 run_designs.py -d <design name> -t explore_design -r <point to the exploration script>
+```
+
+You can automatically delete all runs, delete tmp directory, compress one or all of the produced files using the flags of run_designs.py explained [here](https://github.com/efabless/openlane/tree/master/regression_results/README.md), and you will still keep your results summary under [./regression/results/](https://github.com/efabless/openlane/tree/master/regression_results).
+
+You might want to modify flow.tcl by adding an ``` exit ``` after ``` run_routing ``` since the tritonRoute reported violations are indicative of the final result. This should save a lot of time during exploration. 
+
+
+After your exploration is finished. You can view the summary of the results under [./regression/results/](https://github.com/efabless/openlane/tree/master/regression_results) use the updateDesignsConfigs.py script to automatically update the design configuration safely. More [here](https://github.com/efabless/openlane/tree/master/designs/README.md#update-design-configs-for-a-pdkpdk_variant-pair-after-an-exploration)
+
+</details>
+
