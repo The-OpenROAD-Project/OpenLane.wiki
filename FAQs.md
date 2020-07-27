@@ -139,3 +139,28 @@ openlane:
 https://github.com/efabless/openlane.git.
 
 </details>
+
+## Why am I unable to run open_pdks?
+<details>
+  <summary>Answer!</summary>
+
+  Make sure to run this before following the setup instructions.
+
+```bash
+  export PDK_ROOT=<absolute path to where skywater-pdk and open_pdks will reside>
+```
+
+  Make sure you have [Magic](https://github.com/RTimothyEdwards/magic) installed in your machine.
+  
+  
+</details>
+
+## Docker vs Native, we prefer natively?
+<details>
+  <summary>Answer!</summary>
+
+We preferred to start developing with the Docker because it's a contained environment in which we control the versions of all the tools. We are planning to have a guide and a setup environment for running natively soon. However, for now, if you want to run natively, make sure you build the right versions of the tools found under [./docker_build/docker](https://github.com/efabless/openlane/tree/master/docker_build/docker).
+
+Make sure you followed the build instructions correctly. 
+
+</details>
