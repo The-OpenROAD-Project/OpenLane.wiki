@@ -32,11 +32,11 @@ There are two reasons for this to happen:
   - This design may be small, which causes problems with the power grid, in which case check [this](#how-to-add-a-small-design)
   - The design might be too congested, which implies high FP_CORE_UTIL or high PL_TARGET_DENSITY. more about those [here](https://github.com/efabless/openlane/blob/master/configuration/README.md)
 
-For re-configuring the design, follow the steps explained under this [question](#how-to-get-to-0-violations).
+For re-configuring the design, follow the steps explained under this [question](#how-to-get-to-0-drc-violations).
 
 </details>
 
-## How to get to 0 violations?
+## How to get to 0 DRC violations?
 <details>
   <summary>Answer!</summary>
 
