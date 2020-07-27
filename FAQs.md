@@ -85,3 +85,19 @@ After your exploration is finished. You can view the summary of the results unde
 
 </details>
 
+
+## Why am I getting different results?
+<details>
+  <summary>Answer!</summary>
+
+
+Most probably, you are using a different version of one of the tools, the pdk, open_pdks, or openlane itself. If you're running natively make sure you build the right versions of the tools found under [./docker_build/docker](https://github.com/efabless/openlane/tree/master/docker_build/docker).
+    
+Make sure you checkout to the right hash/tag/branch mentioned in the README for [skywater-pdk](https://github.com/efabless/openlane/tree/master/README.md#setting-up-the-pdk-skywater-pdk) and [open_pdks](https://github.com/efabless/openlane/tree/master/README.md#setting-up-the-pdk-skywater-pdk).
+
+Make sure you followed the build instructions correctly. 
+
+Finally check the recency of the results and compare them against the commit history of openlane (maybe it's a different version of openlane). 
+
+</details>
+
