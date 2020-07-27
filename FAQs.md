@@ -101,3 +101,25 @@ Finally check the recency of the results and compare them against the commit his
 
 </details>
 
+
+## How to view the layout?
+<details>
+  <summary>Answer!</summary>
+
+   You can view the layout using one of the following tools:
+
+   - [Magic](https://github.com/RTimothyEdwards/magic).
+   - [Klayout](https://www.klayout.de/). 
+
+   The necessary technology files you might need should be under the sky130A/libs.tech/ after its installation by open_pdks.
+
+</details>
+
+## Are there more libraries?
+<details>
+  <summary>Answer!</summary>
+
+   Yes! But they are still being integrated into the [skywater-pdk](https://github.com/google/skywater-pdk). They will be supported by openlane once they are out and tested.
+
+</details>
+
