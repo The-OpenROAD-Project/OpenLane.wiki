@@ -29,8 +29,8 @@ More about cofiguration variables [here](https://github.com/efabless/openlane/bl
 There are two reasons for this to happen:
 - First, one of the tools might be buggy, and you should issue a bug report on the repo [here](https://github.com/efabless/openlane/issues)
 - Second, this is a bad design configuration problem that could be solved.
- - This design may be small, which causes problems with the power grid, in which case check [this](#how-to-add-a-small-design)
- - The design might be too congested, which implies high FP_CORE_UTIL or high PL_TARGET_DENSITY. more about those [here](https://github.com/efabless/openlane/blob/master/configuration/README.md)
+  - This design may be small, which causes problems with the power grid, in which case check [this](#how-to-add-a-small-design)
+  - The design might be too congested, which implies high FP_CORE_UTIL or high PL_TARGET_DENSITY. more about those [here](https://github.com/efabless/openlane/blob/master/configuration/README.md)
 
 For re-configuring the design, follow the steps explained under this [question](#how-to-get-to-0-violations).
 
