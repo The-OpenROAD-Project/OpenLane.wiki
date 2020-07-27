@@ -123,3 +123,19 @@ Finally check the recency of the results and compare them against the commit his
 
 </details>
 
+## I'm unable to clone with ssh
+<details>
+  <summary>Answer!</summary>
+
+try using https for cloning:
+
+skywater-pdk:
+https://github.com/google/skywater-pdk.git
+
+open_pdks:
+https://github.com/efabless/open_pdks.git
+
+openlane:
+https://github.com/efabless/openlane.git.
+
+</details>
