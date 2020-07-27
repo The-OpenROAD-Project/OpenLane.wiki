@@ -155,11 +155,13 @@ https://github.com/efabless/openlane.git.
   
 </details>
 
-## Docker vs Native, we prefer natively?
+## Docker vs Native?
 <details>
   <summary>Answer!</summary>
 
-We preferred to start developing with the Docker because it's a contained environment in which we control the versions of all the tools. We are planning to have a guide and a setup environment for running natively soon. However, for now, if you want to run natively, make sure you build the right versions of the tools found under [./docker_build/docker](https://github.com/efabless/openlane/tree/master/docker_build/docker).
+We preferred to start developing with the Docker because it's a contained environment in which we control the versions of all the tools. Therefore for the cleanest build process, we strongly advise following our docker build instructions.
+
+We are planning to have a guide and a setup environment for running natively soon. However, for now, if you want to run natively, make sure you build the right versions of the tools found under [./docker_build/docker](https://github.com/efabless/openlane/tree/master/docker_build/docker).
 
 Make sure you followed the build instructions correctly. 
 
