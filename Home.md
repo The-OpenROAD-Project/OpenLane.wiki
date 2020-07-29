@@ -168,3 +168,14 @@ We are planning to have a guide and a setup environment for running natively soo
 Make sure you followed the build instructions correctly. 
 
 </details>
+
+
+
+## What is the difference between FP_CORE_UTIL and PL_TARGET_DENSITY?
+<details>
+  <summary>Answer!</summary>
+
+The core utilization percentage (FP_CORE_UTIL) is used during floorplanning and determines the die area; in case of a logic block, it's basically equal to the (total area of logic cells)/(die area)The target placement density (PL_TARGET_DENSITY), which varies from 0.0 to 1.0 is used during global placement. Intuitively*, it's a measure of how close the cells are placed to each other, low values meaning further from one another, higher values meaning closer. 0.3-0.4 is usually a good range to keep cells far enough and allow diode insertion.* The exact equation would be more complex to explain as the placer models cells as electric charges used in the electrostatic equation ([here](https://vlsicad.ucsd.edu/Publications/Journals/j126.pdf) is the paper if you're interested tho!).
+
+</details>
+
