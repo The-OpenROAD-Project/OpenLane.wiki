@@ -48,7 +48,6 @@ To set up a design-configuration exploration:
 - Choose the parameters on which you will run the exploration. We suggest to choose one or all from the following list:
   - FP_CORE_UTIL 
   - PL_TARGET_DENSITY
-  - ROUTING_STRATEGY
   - SYNTH_MAX_FANOUT
   - GLB_RT_ADJUSTMENT
 
@@ -68,10 +67,8 @@ set ::env(PDK_VARIANT) sky130_fd_sc_hd
 This will allow the exploration script to run all the different combinations of those variables on all the values that you provided. More on the exploration scripts [here](https://github.com/efabless/openlane/tree/master/regression_results/README.md).
 
 A suggested process that worked effectively for us, so far:
-1- reduce FP_CORE_UTIL and PL_TARGET_DESNSITY together until you converge to 0, or you reach a point at which the violations start to increase again.
-2- Sweep SYNTH_MAX_FANOUT=(4 5 6 7 8 9 10)
-3- Sweep ROUTING_STRATEGY=(0 1 2 3)
-If the design didn't get to 0, you could use TR14 for detailed routing by setting the ROUTING_STRATEGY to 14. However, this comes with a huge time penalty. Or, you can repeat steps 1, 2, 3.
+- reduce FP_CORE_UTIL and PL_TARGET_DESNSITY together until you converge to 0, or you reach a point at which the violations start to increase again.
+- Sweep SYNTH_MAX_FANOUT=(4 5 6 7 8 9 10)
 
 After creating the exploration script, you should run:
 ```bash
