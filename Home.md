@@ -21,7 +21,7 @@ set ::env(FP_PDN_HPITCH) 15
 
 More about design configuration files [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
 
-More about cofiguration variables [here](https://github.com/efabless/openlane/blob/master/configuration/README.md).
+More about configuration variables [here](https://github.com/efabless/openlane/blob/master/configuration/README.md).
 </details>
 
 ## What to do if the flow failed in any of the steps from floorplan up to routing?
