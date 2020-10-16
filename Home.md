@@ -4,14 +4,43 @@ Welcome to the openLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## How to add a clockless design?
+<details>
+  <summary>Answer!</summary>
+  First, you need to follow the steps for adding a design, as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
+  
+  Then, in your design configurations `config.tcl`, you should add the following configurations:
+```tcl
+set ::env(CLOCK_PERIOD) 0
+set ::env(CLOCK_TREE_SYNTH) 0
+```
+Since many clockless designs are tiny designs, you may want to check [this](#how-to-add-a-small-design) as well.
+
+More about design configuration files [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
+
+More about configuration variables [here](https://github.com/efabless/openlane/blob/master/configuration/README.md).
+</details>
+
 ## How to add a small design?
 <details>
   <summary>Answer!</summary>
 
   First, you need to follow the steps for adding a design, as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
 
-  If the design is too small (<300 cells), then some problems are expected with the power grid, because the default pitch and offset for the power grid may not fit inside the small die area of the design. So, you should go into the configurations of the design for this (PDK, PDK_VARIANT), and make it smaller by setting those variables, for example:
+  If the design is too small (<300 cells), then some problems are expected with placement. So, in the main configurations of the desing, you should add the following configuration:
+```tcl
+set ::env(PL_SKIP_INITIAL_PLACEMENT) 1
+```
+Now, you should go into the configurations of the design for this (PDK, PDK_VARIANT), and manipulate the target density and floorplanning, for example:
+```tcl
+set ::env(FP_CORE_UTIL) 5
+set ::env(PL_TARGET_DENSITY) 0.5
+```
+The idea is to have low utilization and at the same time a decent value for the density. You can use absolute sizing in the floorplanning as another way of achieving that. Then, either way, you'll have to start changing those configurations until some values work for you. For this, you may want to use the [exploration script](https://github.com/efabless/openlane/blob/master/regression_results/README.md).
 
+If your design doesn't have a clock, make sure to check [this](#how-to-add-a-clockless-design) as well.
+
+One last thing, the flow is currently smart enough to adjust the power grid to fit the size of the design, but just in case this didn't work, you might want to start considering changing the pdn configurations, for example:
 ```tcl
 set ::env(FP_PDN_VOFFSET) 4
 set ::env(FP_PDN_VPITCH) 15
