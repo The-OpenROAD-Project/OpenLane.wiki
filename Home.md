@@ -4,6 +4,15 @@ Welcome to the openLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## How Can I install the PDK on MacOS?
+<details>
+  <summary>Answer!</summary>
+   Follow the instructions given by the amazing Mitch Bailey [here](https://skywater-pdk.slack.com/archives/C016UL7AQ73/p1604754202059400?thread_ts=1604715444.054100&cid=C016UL7AQ73)
+
+*Note*: If you're not in the slack workspace already, join now! https://invite.skywater.tools
+</details>
+
+
 ## How to add a clockless design?
 <details>
   <summary>Answer!</summary>
