@@ -1,4 +1,4 @@
-Welcome to the openLANE wiki!
+Welcome to the OpenLANE wiki!
 
 # FAQs
 
@@ -8,6 +8,8 @@ Welcome to the openLANE wiki!
 <details>
   <summary>Answer!</summary>
    Follow the instructions given by the amazing Mitch Bailey [here](https://skywater-pdk.slack.com/archives/C016UL7AQ73/p1604754202059400?thread_ts=1604715444.054100&cid=C016UL7AQ73)
+
+  You can also find this [thread](https://github.com/efabless/openlane/issues/30) helpful.
 
 *Note*: If you're not in the slack workspace already, join now! https://invite.skywater.tools
 </details>
