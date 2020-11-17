@@ -14,6 +14,13 @@ Welcome to the OpenLANE wiki!
 *Note*: If you're not in the slack workspace already, join now! https://invite.skywater.tools
 </details>
 
+## Why am I unable to run Diode insertion strategy 2 on Skywater-pdk?
+<details>
+  <summary>Answer!</summary>
+   What diode insertion strategy 2 does is that it inserts fake diodes for each pin in each cell in the design. Then, in the end, it runs the antenna checks, and if a pin has an antenna violation, its fake diode is replaced by a real diode, and then the GDS is generated.
+
+   However, for the current version of the skywater-pdk, the libraries don't have fake diodes. So, you won't be able to use this strategy with the skywater-pdk. We were planning on adding a custom cell to the open_pdks setup. Still, it's not very high in our list of priorities given that there is really much gain between strategy 2 or 1 (for all that matters, strategy 1 is much more reliable) because you are inserting the same number of extra cells and compromising the same area. However, strategy 2 is as reliable as the antenna checker could be. On the other hand, strategy 1 is as reliable as spraying diodes at each pin regardless of the antenna checker.
+</details>
 
 ## How to add a clockless design?
 <details>
