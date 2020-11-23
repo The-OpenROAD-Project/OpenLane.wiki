@@ -62,11 +62,7 @@ More about configuration variables [here](https://github.com/efabless/openlane/b
 
   First, you need to follow the steps for adding a design, as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
 
-  If the design is too small (<300 cells), then some problems are expected with placement. So, in the main configurations of the desing, you should add the following configuration:
-```tcl
-set ::env(PL_SKIP_INITIAL_PLACEMENT) 1
-```
-Now, you should go into the configurations of the design for this (PDK, PDK_VARIANT), and manipulate the target density and floorplanning, for example:
+  If the design is too small (<300 cells), then some problems are expected with placement So, you should go into the configurations of the design for this (PDK, PDK_VARIANT), and manipulate the target density and floorplanning, for example:
 ```tcl
 set ::env(FP_CORE_UTIL) 5
 set ::env(PL_TARGET_DENSITY) 0.5
@@ -74,6 +70,11 @@ set ::env(PL_TARGET_DENSITY) 0.5
 The idea is to have low utilization and at the same time a decent value for the density. You can use absolute sizing in the floorplanning as another way of achieving that. Then, either way, you'll have to start changing those configurations until some values work for you. For this, you may want to use the [exploration script](https://github.com/efabless/openlane/blob/master/regression_results/README.md).
 
 If your design doesn't have a clock, make sure to check [this](#how-to-add-a-clockless-design) as well.
+
+You might need to also go to the main configurations of the design and add the following configuration:
+```tcl
+set ::env(PL_SKIP_INITIAL_PLACEMENT) 1
+```
 
 One last thing, the flow is currently smart enough to adjust the power grid to fit the size of the design, but just in case this didn't work, you might want to start considering changing the pdn configurations, for example:
 ```tcl
