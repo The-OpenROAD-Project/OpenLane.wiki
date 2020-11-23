@@ -4,12 +4,28 @@ Welcome to the OpenLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## Why am I getting n-well related DRC violations from magic when using the latest version of the skywater-pdk?
+<details>
+  <summary>Answer!</summary>
+There could be two explanations for this:
+
+- You're running the latest pdk version with an openlane version from rc1 to rc4.
+- You're using a later version but you have `MAGIC_DRC_USE_GDS` is set to `0`.
+
+Either way, this is a fake DRC violation that shows up. If you go to logs/magic/magic.drc, you will find the following violation in all the designs: All nwells must contain metal-connected N+ taps. This happens because the abstract views are used in OpenLANE's DRC in both situations mentioned above, and in the LEF file the tap cells are connected by name. But, if you run DRC on the resulting GDS-II, you won't see this violation as the tap cells will be indeed connected.
+
+- For point 1, the solution would be simply showing a warning that these specific violations might be fake if you already have tap cells in your design.
+- For point 2, consider using the GDS by setting `MAGIC_DRC_USE_GDS` to `1`.
+
+</details>
+
 ## How Can I install the PDK on MacOS?
 <details>
   <summary>Answer!</summary>
-   Follow the instructions given by the amazing Mitch Bailey [here](https://skywater-pdk.slack.com/archives/C016UL7AQ73/p1604754202059400?thread_ts=1604715444.054100&cid=C016UL7AQ73)
 
-  You can also find this [thread](https://github.com/efabless/openlane/issues/30) helpful.
+Follow the instructions given by the amazing Mitch Bailey [here](https://skywater-pdk.slack.com/archives/C016UL7AQ73/p1604754202059400?thread_ts=1604715444.054100&cid=C016UL7AQ73)
+
+You can also find this [thread](https://github.com/efabless/openlane/issues/30) helpful.
 
 *Note*: If you're not in the slack workspace already, join now! https://invite.skywater.tools
 </details>
@@ -25,7 +41,8 @@ Welcome to the OpenLANE wiki!
 ## How to add a clockless design?
 <details>
   <summary>Answer!</summary>
-  First, you need to follow the steps for adding a design, as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
+  
+First, you need to follow the steps for adding a design, as indicated [here](https://github.com/efabless/openlane/blob/master/designs/README.md).
   
   Then, in your design configurations `config.tcl`, you should add the following configurations:
 ```tcl
