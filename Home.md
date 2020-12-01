@@ -4,6 +4,19 @@ Welcome to the OpenLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## What is the difference between `CLOCK_PORT` and `CLOCK_NET`?
+<details>
+  <summary>Answer!</summary>
+
+`CLOCK_NET` is used for CTS mainly (if it's undefined, we use the value given to `CLOCK_PORT` instead, so if they both have the same value no need to have `CLOCK_NET` defined). However, `CLOCK_PORT` is mainly used for STA and when sourcing the `base.sdc` file. We did this to allow STA and CTS to run on different sets of clocks. One use-case would be if you don't want to do Clock Tree Synthesis by the flow for a specific clock net/port, however, you still want to include it when calculating the tns and wns of the design.
+
+To get more flexibility in STA, you can create a custom sdc file and include it in the design directory then point to it in the config.tcl file of your design using:
+```tcl
+set ::env(BASE_SDC_FILE) $(DESIGN_DIR)/the_name_of_the_file.sdc
+```
+
+</details>
+
 ## Why am I seeing `placement failed` errors in detailed placement or `can't handle congested design` during routing?
 <details>
   <summary>Answer!</summary>
