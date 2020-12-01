@@ -4,6 +4,20 @@ Welcome to the OpenLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## Why am I seeing `placement failed` errors in detailed placement or `can't handle congested design` during routing?
+<details>
+  <summary>Answer!</summary>
+
+Usually, the more cells in your design, the more likely that it would get congested, the less you need to set `FP_CORE_UTIL`. 
+
+`CELL_PAD` is stdcell specific thing to keep space around the cell to easily access the pins while routing (so the higher the CELL_PAD the less the actual utilization). Typically for rc5/develop CELL_PAD  for the skywater libraries should be 4~6. 
+
+You might find [this](https://github.com/efabless/openlane/wiki#what-is-the-difference-between-fp_core_util-and-pl_target_density) useful as well. Most of the time the solution to all congestion and failed placement errors is to reduce the `FP_CORE_UTIL` and then change `PL_TARGET_DENSITY` to reflect that. [This sheet](https://github.com/efabless/openlane/blob/master/regression_results/benchmark_results/SW_HD.csv) should give you a sense of what to set `FP_CORE_UTIL` and `PL_TARGET_DENSITY` for a specific design based on its proximity in the cell count to any of these 40 designs.
+
+Also, make sure to check [this](https://github.com/efabless/openlane/wiki#what-to-do-if-the-flow-failed-in-any-of-the-steps-from-floorplan-up-to-routing). For more details on how to get around that
+</details>
+
+
 ## Why am I getting n-well related DRC violations from magic when using the latest version of the skywater-pdk?
 <details>
   <summary>Answer!</summary>
