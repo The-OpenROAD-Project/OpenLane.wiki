@@ -4,6 +4,17 @@ Welcome to the OpenLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## Why is my openlane:rc4 configurations not working in openlane:rc5?
+<details>
+  <summary>Answer!</summary>
+
+rc5 (current OpenLANE master) and rc4 (previous OpenLANE master) are using two different concepts of cell padding. rc4 is modifying the LEF, while rc5 is relying on OpenROAD to handle the cell padding. Also, rc4 is using the standalone version of openDP while rc5 is using the one integrated inside the OpenROAD app. This affects the concept of PL_TARGET_DENSITY and while in rc4 it was preferred to have PL_TARGET_DENSITY=(FP_CORE_UTIL-(5\~10)/100). Now, in rc5 it is preferred to be PL_TARGET_DENSITY=(FP_CORE_UTIL+(1\~5)/100). FP_CORE_UTIL should be relaxed as well as it became more representative of the actual core utilization, which wasn't so much the case earlier. So, the perception of these two variables as well as CELL_PAD changed between rc4 and rc5 which necessitates a change in the configurations of almost every single design. CELL_PAD should be 4~6 for the skywater libraries in rc5, unlike rc4 which was 8.
+
+For a clearer answer check [this](https://github.com/efabless/openlane/wiki/Home/_edit#why-am-i-seeing-placement-failed-errors-in-detailed-placement-or-cant-handle-congested-design-during-routing)
+
+</details>
+
+
 ## What is the difference between `CLOCK_PORT` and `CLOCK_NET`?
 <details>
   <summary>Answer!</summary>
