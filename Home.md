@@ -4,6 +4,14 @@ Welcome to the OpenLANE wiki!
 
 **This is dedicated to the frequently asked questions and should get you started with the basics of the flow**
 
+## Why am I getting a segfault during PDN when updating to openlane:rc5/mpw-one-a?
+<details>
+  <summary>Answer!</summary>
+
+Check this issue: https://github.com/efabless/openlane/issues/124
+
+</details>
+
 ## Why is my openlane:rc4 configurations not working in openlane:rc5?
 <details>
   <summary>Answer!</summary>
