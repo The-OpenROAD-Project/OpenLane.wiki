@@ -159,6 +159,7 @@ To set up a design-configuration exploration:
 - Choose the parameters on which you will run the exploration. We suggest to choose one or all from the following list:
   - FP_CORE_UTIL 
   - PL_TARGET_DENSITY
+  - CELL_PAD
   - SYNTH_MAX_FANOUT
   - GLB_RT_ADJUSTMENT
 
@@ -169,6 +170,7 @@ To learn about those configurations, their ranges, and all the other configurati
 ```
 FP_CORE_UTIL=(40 50)
 PL_TARGET_DENSITY=(FP_CORE_UTIL/100-0.1)
+CELL_PAD=(4 6)
 
 variant="
 set ::env(PDK_VARIANT) sky130_fd_sc_hd
