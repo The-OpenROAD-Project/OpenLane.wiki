@@ -153,10 +153,10 @@ For re-configuring the design, follow the steps explained under this [question](
 <details>
   <summary>Answer!</summary>
 
-If the design passes the flow smoothly but with DRC errors, or the design is too congested to pass the flow, then an exploration is needed. 
+If the design passes the flow smoothly but with DRC errors, or the design is too congested to pass the flow, then exploration is needed. 
 
 To set up a design-configuration exploration:
-- Choose the parameters on which you will run the exploration. We suggest to choose one or all from the following list:
+- Choose the parameters on which you will run the exploration. We suggest choosing one or all from the following list:
   - FP_CORE_UTIL 
   - PL_TARGET_DENSITY
   - CELL_PAD
@@ -168,9 +168,9 @@ To learn about those configurations, their ranges, and all the other configurati
 - Write an exploration script like this one:
 
 ```
-FP_CORE_UTIL=(40 50)
-PL_TARGET_DENSITY=(FP_CORE_UTIL/100-0.1)
-CELL_PAD=(4 6)
+FP_CORE_UTIL=(40,50)
+PL_TARGET_DENSITY=(FP_CORE_UTIL/100+0.5)
+CELL_PAD=(4,6)
 
 variant="
 set ::env(PDK_VARIANT) sky130_fd_sc_hd
@@ -181,7 +181,7 @@ This will allow the exploration script to run all the different combinations of 
 
 A suggested process that worked effectively for us, so far:
 - reduce FP_CORE_UTIL and PL_TARGET_DESNSITY together until you converge to 0, or you reach a point at which the violations start to increase again.
-- Sweep SYNTH_MAX_FANOUT=(4 5 6 7 8 9 10)
+- Sweep SYNTH_MAX_FANOUT=(4,5,6,7,8,9,10)
 
 After creating the exploration script, you should run:
 ```bash
